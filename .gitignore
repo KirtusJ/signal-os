@@ -1,0 +1,5 @@
+__pycache__/
+out/*
+!out/breakwater.img
+!out/layout.json
+receivers/.build/

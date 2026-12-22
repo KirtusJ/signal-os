@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+sha256sum -c --quiet SHA256SUMS
+mkdir -p .build
+tmp=$(mktemp -d .build/stage.XXXXXX)
+trap 'rm -rf "$tmp"' EXIT
+c=${RUSTC:-rustc}
+
+# Keep only the modules needed by these two selected profiles.
+sed '/^pub mod grouped;/d; /^pub mod register;/d; /^pub mod scatter;/d' Emperor/lib.rs > "$tmp/emperor_fold.rs"
+cp Emperor/packed.rs Emperor/body.rs Emperor/envelope.rs "$tmp"/
+"$c" --edition=2021 --crate-type rlib -C overflow-checks=yes -O "$tmp/emperor_fold.rs" --out-dir "$tmp"
+mkdir -p "$tmp/fold/native"
+{
+  echo '#![no_std]'; echo '#![forbid(unsafe_code)]'
+  echo 'pub mod packed; pub mod fold;'
+} > "$tmp/splendida.rs"
+cp Splendida/packed.rs "$tmp"/
+sed '7,13d;16d' Splendida/mod.rs > "$tmp/fold/mod.rs"
+cp Splendida/table.rs Splendida/native.rs "$tmp/fold/"
+cp Splendida/er.rs "$tmp/fold/native/"
+# The unused emission helper belongs to an omitted consumer.
+"$c" --edition=2021 --crate-type rlib -A dead-code -C overflow-checks=yes -O "$tmp/splendida.rs" --out-dir "$tmp"
+adapter() {
+  "$c" --edition=2021 -C overflow-checks=yes -O --extern emperor_fold="$tmp/libemperor_fold.rlib" --extern splendida="$tmp/libsplendida.rlib" "$@"
+}
+adapter check.rs -o "$tmp/check"
+adapter efcheck.rs -o "$tmp/efcheck"
+if [ "${1-}" = --test ]; then
+  adapter negatives.rs -o "$tmp/negatives"
+  "$tmp/negatives"
+  adapter --test efcheck.rs -o "$tmp/efnegatives"
+  "$tmp/efnegatives"
+fi
+mv "$tmp/check" .build/check
+mv "$tmp/efcheck" .build/efcheck

@@ -1,0 +1,63 @@
+528 code and 8192 reserved-bit flips rejected by both
+8192 meaning changes remained typed and failed Splendida
+8 malformed / oversized policies and one nonzero unused lane rejected
+Matched replacement of policy and rows accepted as expected
+
+running 1 test
+test controls ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+576 calls / event (537 EF01 and 39 P64F), plus keyboard admission
+advance  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+block  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+console  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+cursor  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+deadline  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+desk  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+focus  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+grant  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+keyboard  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+length  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+pass  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+pitch  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+request  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+rotate  P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+same  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+switch  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+union  EF01 SysV: Emperor + Splendida OK, 8 states, 2048 transitions, identity SF01
+payload 110640 bytes. Disk sha256 1ad6f46d6b21af815d3f4315e329d2e9e9e28dcba632b3d9070029f12bf573b1
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.049s
+
+OK
+Guest SHA-256 1ad6f46d6b21af815d3f4315e329d2e9e9e28dcba632b3d9070029f12bf573b1
+PASS 45 independent QEMU boots, 7073 events, 629497 frame bytes matched (state, slot, audible pitch and framing)
+Disk 1ad6f46d6b21af815d3f4315e329d2e9e9e28dcba632b3d9070029f12bf573b1
+CS =0008 0000000000000000 ffffffff 00af9a00 DPL=0 CS64 [-R-]
+CR0=80010011 CR2=0000000000000000 CR3=0000000000001000 CR4=00000020
+EFER=0000000000000500
+All 196608 loaded bytes equal disk extent
+PS/2 commands and hardware timer wakeups matched reference: '@@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@1@@@2@@@@3@@@\t@@@a@@@@d@@@w@@@@s@@@x@@@m@@@@l@@@n@@@t@@@@q@@@v@@@@b@@@r@@@@@@'
+PC speaker target 262 Hz, observed 261.5 Hz
+PC speaker target 440 Hz, observed 439.8 Hz
+Grant change against original policy: Emperor=None Splendida=Some(Mismatch { byte: 5, state: 0, actual: Transition { next: 3, event: true }, expected: Transition { next: 1, event: true } }) (None means no error)
+Matching changed policy and rows:
+P64F SysV: Emperor + Splendida OK, 8 states, 2048 transitions
+Original 1ad6f46d6b21af815d3f4315e329d2e9e9e28dcba632b3d9070029f12bf573b1 
+Variant  389ee36b90fb83769394ee55c70ad9cf99bc18e21c2ade6f3c430c07d3e7e4d1
+Negative control caught by the unchanged oracle on Space: event 1/1 ' ', recent events ' '
+  state.next expected 1, got 0
+  state.grant expected 1, got 3
+  state.pitch expected 1, got 3
+  audible_pitch expected 1, got 3
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Guest SHA-256 1ad6f46d6b21af815d3f4315e329d2e9e9e28dcba632b3d9070029f12bf573b1
+EF01: 537 calls, 10288 instruction starts
+P64F: 39 calls, 897 instruction starts
+First paused hardware tick, guest instruction starts, REP counted once per operation
+Reaction (entry through RET): Emperor 11185/20295 (55.11%), other x86 9110
+Idle to idle: Emperor 11185/44790 (24.97%), other x86 33605
+Reaction includes speaker and trace. Idle to idle adds IRQ, dispatch, polling
+and drawing. Both exclude boot. Counts are not cycles or elapsed time.
